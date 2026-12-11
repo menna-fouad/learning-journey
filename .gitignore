@@ -1,0 +1,26 @@
+# Vivado
+.Xil/
+*.jou
+*.log
+*.str
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+*.ip_user_files/
+*.gen/
+*.dcp
+*.wdb
+
+# Simulation (Verilator)
+build/
+obj_dir/
+*.vcd
+*.fst
+
+# Python / editors / OS
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.DS_Store
