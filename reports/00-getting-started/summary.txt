@@ -1,0 +1,13 @@
+drill=00-getting-started
+top=dut
+period=10.0
+part = xc7a100tcsg324-1
+
+FF=8
+FF=8
+LUT=0
+DSP=0
+BRAM=0
+
+slack=n/a
+F_max=n/a
