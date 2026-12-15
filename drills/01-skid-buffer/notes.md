@@ -37,8 +37,6 @@ Slot 0 drives the output. Slot 1 holds an incoming word when slot 0 is stalled. 
 
 The design has a maximum throughput of 1 word per cycle when both the sender has a valid word and the receiver can accept a word every cycle.
 
-A potential change could be to compare area and timing with a two-entry FIFO that uses a read pointer.
-
 ## Numbers
 
 ### Timing
@@ -49,6 +47,8 @@ A potential change could be to compare area and timing with a two-entry FIFO tha
 | 5.0 ns / 200 MHz | +2.576 ns | 412.5 MHz | ✅ |
 | 2.0 ns / 500 MHz | -0.424 ns | 412.5 MHz | ❌ |
 
+Note: These numbers are post-synthesis with no routing delay.
+
 ### Resources
 
 | Resource | Number |
@@ -57,3 +57,11 @@ A potential change could be to compare area and timing with a two-entry FIFO tha
 | LUTs | 13 |
 | DSPs | 0 |
 | BRAMs | 0 |
+
+## Bugs I hit
+
+Slot 1's 1 valid bit not cleared after slot 1's data moved into slot 0 so `in_ready` stayed low and the buffer looked full when it wasn't.
+
+## What I'd change
+
+A potential change could be to compare area and timing with a two-entry FIFO that uses a read pointer.

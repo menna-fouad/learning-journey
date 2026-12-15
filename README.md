@@ -1,3 +1,10 @@
 # learning-journey
 
 A learning repo for hardware design (RTL and computer architecture). Each design comes with a testbench, synthesis results, and notes on what I learned building it.
+
+## Drills
+
+| # | Drill | What it is | Verification | Synthesis (xc7a100t, synth-only) | Notes |
+|---|---|---|---|---|---|
+| 00 | getting-started | Registered pass-through, tooling check | Self-checking TB | 0 LUTs, 8 FFs | - |
+| 01 | skid-buffer | Two-slot skid buffer with registered `in_ready`, full throughput | Self-checking TB, scoreboard and protocol monitor, 16 stall-probability pairs × 10,000 transfers, seeds 1-3 | 13 LUTs, 18 FFs, F_max ~ 412.5 MHz | [notes](drills/01-skid-buffer/notes.md) |
