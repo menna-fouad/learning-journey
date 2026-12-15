@@ -4,7 +4,6 @@ period=10.0
 part = xc7a100tcsg324-1
 
 FF=18
-FF=18
 LUT=13
 DSP=0
 BRAM=0

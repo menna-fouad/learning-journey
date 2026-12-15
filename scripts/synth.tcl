@@ -86,7 +86,6 @@ puts $summary "period=$period"
 puts $summary "part = $part\n"
 
 puts $summary "FF=$ffs"
-puts $summary "FF=$ffs"
 puts $summary "LUT=$luts"
 puts $summary "DSP=$dsps"
 puts $summary "BRAM=$brams\n"
