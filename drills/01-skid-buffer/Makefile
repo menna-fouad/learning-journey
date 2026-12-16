@@ -13,7 +13,7 @@ sim:
 	--Wno-fatal -Wno-BLKSEQ -Wno-PROCASSINIT \
 	$$(find rtl -name "*.sv") tb/$(TOP)_tb.sv \
 	-top-module $(TOP)_tb
-	./obj_dir/V$(TOP)_tb +verilator+seed+$(SEED) +SEED=$(SEED)
+	./obj_dir/V$(TOP)_tb +verilator+seed+$(SEED)
 
 clean:
 	rm -rf obj_dir
