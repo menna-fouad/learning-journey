@@ -37,5 +37,4 @@ module axi_lite_slave(
 );
     localparam logic [1:0] OKAY   = 2'b00;
     localparam logic [1:0] SLVERR = 2'b10;
-    ...
 endmodule
