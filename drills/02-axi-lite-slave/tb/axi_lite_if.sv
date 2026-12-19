@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 interface axi_lite_if(input logic clk);
     import axi_lite_pkg::*;
 

@@ -87,7 +87,6 @@ module axi_lite_slave_directed_tb;
         bus.rready = 1'b0;
 
         status_in = '0;
-
         repeat (3) @(negedge clk);
         check(bus.awready == 1'b0, "Reset: AWREADY");
         check(bus.wready  == 1'b0, "Reset: WREADY");
@@ -105,7 +104,7 @@ module axi_lite_slave_directed_tb;
     endtask
 
     initial begin
-        logic [31:0] wr_data, r_data;
+        logic [31:0] r_data;
         logic [1:0] wr_resp, r_resp;
 
         int count_before, count_after;
@@ -602,8 +601,6 @@ module axi_lite_slave_directed_tb;
             $display("ALL %0d TESTS PASSED", tests);
             $finish;
         end
-
-        $finish;
     end
 
     initial begin

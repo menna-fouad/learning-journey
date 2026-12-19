@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 package axi_lite_pkg;
     localparam logic [4:0] CTRL = 5'b00000;
     localparam logic [4:0] STATUS = 5'b00100;

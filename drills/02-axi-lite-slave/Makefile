@@ -3,7 +3,7 @@ PERIOD ?= 10.0
 
 # directed or randomized
 TB ?= $(TOP)_randomized_tb
-BFM := tb/axi_lite_pkg.sv tb/axi_lite_if.sv
+BFM := rtl/axi_lite_pkg.sv tb/axi_lite_if.sv
 SEED ?= 1
 
 .PHONY: synth
@@ -15,8 +15,8 @@ synth:
 .PHONY: sim
 sim:
 	verilator --binary --sv --timing --assert \
-	--Wall --Wno-fatal \
-	$(BFM) $$(find rtl -name "*.sv") tb/$(TB).sv \
+	--Wall --Wno-fatal -Wno-PROCASSINIT -Wno-UNUSEDSIGNAL -Wno-BLKSEQ \
+	$(BFM) $$(find rtl -name "*.sv" ! -name "axi_lite_pkg.sv") tb/$(TB).sv \
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
 
