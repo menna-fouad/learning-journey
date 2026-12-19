@@ -8,3 +8,4 @@ A learning repo for hardware design (RTL and computer architecture). Each design
 |---|---|---|---|---|---|
 | 00 | getting-started | Registered pass-through, tooling check | Self-checking TB | 0 LUTs, 8 FFs | - |
 | 01 | skid-buffer | Two-slot skid buffer with registered `in_ready`, full throughput | Self-checking TB, scoreboard and protocol monitor, 16 stall-probability pairs × 10,000 transfers, seeds 1-3 | 13 LUTs, 18 FFs, F_max ~ 412.5 MHz | [notes](drills/01-skid-buffer/notes.md) |
+| 02 | axi-lite-slave | 32-bit AXI4-Lite slave with four memory-mapped registers, independent AW/W buffering, and backpressure support | Directed and randomized self-checking TBs, reference model, scoreboard, 7 protocol assertions | 124 LUTs, 174 FFs, F_max ~ 256.0 MHz | [notes](drills/02-axi-lite-slave/notes.md) |

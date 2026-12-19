@@ -17,7 +17,44 @@ Implement and verify a 32-bit AXI4-Lite slave with four memory-mapped registers,
 
 ### Ports
 
-TODO
+```
+module axi_lite_slave(
+    input logic clk,
+    input logic reset,
+
+    // Write address channel (AW)
+    input logic [4:0] awaddr,
+    input logic [2:0] awprot,
+    input logic awvalid,
+    output logic awready,
+
+    // Write data channel (W)
+    input logic [31:0] wdata,
+    input logic [3:0] wstrb,
+    input logic wvalid,
+    output logic wready,
+
+    // Write response channel (B)
+    output logic [1:0] bresp,
+    output logic bvalid,
+    input logic bready,
+
+    // Read address channel (AR)
+    input logic [4:0] araddr,
+    input logic [2:0] arprot,
+    input logic arvalid,
+    output logic arready,
+
+    // Read response channel (R)
+    output logic [31:0] rdata,
+    output logic [1:0] rresp,
+    output logic rvalid,
+    input logic rready,
+
+    // External status
+    input logic [31:0] status_in
+);
+```
 
 ## Design
 
@@ -47,11 +84,39 @@ TODO
 
 ## Verification
 
-TODO
+### Directed testbench
+
+Directed tests cover:
+
+- Reset behavior and initial register values.
+- Full-word and partial-byte writes.
+- Independent AW and W arrival (AW first, W first, and simultaneous arrival).
+- Unaligned and unmapped address accesses.
+- Write protection of read-only registers.
+- Counter enable, disable, and clear behavior.
+- B and R channel backpressure.
+- STATUS sampling at the AR handshake.
+- Concurrent reads and writes, including accesses to the same register on the same cycle.
+- Reset with buffered write payloads or pending responses.
+
+### Randomized testbench
+
+A shared AXI4-Lite interface provides reusable BFM tasks
+for both testbenches.
+
+The randomized testbench generates 1000 writes and 1000 reads concurrently per seed, randomizing addresses, write data and byte strobes, status input, and delay between requests and responses as well as between transactions
+
+A reference model maintains the expected register values and counter state. Four scoreboard queues track accepted AW and W payloads and expected B and R responses.
+
+Seven concurrent assertions check payload and VALID stability across all five AXI channels during stalls, as well as the slave-specific READY restrictions.
+
+Additional checks detect unexpected responses, incorrect number of transactions, incomplete transactions, and simulation timeouts.
+
+The directed testbench and all 6000 randomized transactions across three seeds passed both locally and in GitHub Actions.
 
 ## Bugs I hit
 
-TODO
+Vivado could not resolve the AXI4-Lite package because it was not included in the synthesis sources. Moved the package into rtl/ and ensured it was compiled before modules that imported it.
 
 ## Numbers
 
@@ -78,4 +143,6 @@ Note: These numbers are post-synthesis with no routing delay.
 
 ## What I'd change next
 
-TODO
+- Allow the slave to accept new requests while the previous response is being consumed, reducing the number of idle cycles between transactions.
+
+- Support multiple outstanding transactions using deeper request and response buffers.
