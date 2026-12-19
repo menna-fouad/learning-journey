@@ -5,13 +5,8 @@ on:
 jobs:
   check_sim:
     runs-on: ubuntu-latest
+    container: verilator/verilator:v5.050
     steps:
-      - name: install-verilator
-        run: |
-          sudo apt update
-          sudo apt install verilator build-essential -y
-          verilator --version
-
       - name: checkout-repository
         uses: actions/checkout@v4
 
