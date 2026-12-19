@@ -18,6 +18,12 @@ sim:
 	-top-module tb
 	./obj_dir/Vtb +SEED=$(SEED)
 
+.PHONY: test
+test:
+	$(MAKE) sim SEED=1
+	$(MAKE) sim SEED=2
+	$(MAKE) sim SEED=3
+
 .PHONY: clean
 clean:
 	rm -rf obj_dir

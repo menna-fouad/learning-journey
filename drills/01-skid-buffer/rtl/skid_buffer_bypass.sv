@@ -1,4 +1,4 @@
-module skid_buffer # (
+module skid_buffer_bypadd # (
     parameter W = 8
 ) (
     input clk,
@@ -14,7 +14,7 @@ module skid_buffer # (
     output logic out_valid,
     output logic [W-1:0] out_data
 );
-    logic [W-1:0] slot;
+    logic [W-1:0] slot_data;
     logic slot_valid;
 
     always_ff @(posedge clk) begin

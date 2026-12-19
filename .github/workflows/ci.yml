@@ -1,0 +1,19 @@
+name: workflow
+on:
+  - push
+  - pull_request
+jobs:
+  check_sim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: install-verilator
+        run: |
+          sudo apt update
+          sudo apt install verilator build-essential -y
+
+      - name: checkout-repository
+        uses: actions/checkout@v4
+
+      - name: run-all
+        run: |
+          ./scripts/run_all.sh

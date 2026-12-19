@@ -20,6 +20,13 @@ sim:
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
 
+.PHONY: test
+test:
+	$(MAKE) sim TB=$(TOP)_directed_tb SEED=1
+	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=1
+	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=2
+	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=3
+
 .PHONY: clean
 clean:
 	rm -rf obj_dir

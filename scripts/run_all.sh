@@ -9,7 +9,7 @@ failed=""
 
 for d in drills/*/; do
     name=$(basename "$d")
-    output=$(make -C "$d" sim 2>&1)   # run make in that folder, capture everything it prints
+    output=$(make -C "$d" test 2>&1)   # run make in that folder, capture everything it prints
     status=$?                         # make's exit code; must come right after the command
 
     if [ $status -eq 0 ]; then
