@@ -50,20 +50,20 @@ report_utilization -file [file join $output_dir utilization.rpt]
 report_timing_summary -file [file join $output_dir timing.rpt]
 
 set types {}
-foreach cell [get_cells] {
+foreach cell [get_cells -hierarchical] {
     lappend types [get_property REF_NAME $cell]
 }
 set types [lsort -unique $types]
 
 foreach type $types {
-    set cells [get_cells -filter "REF_NAME == $type"]
+    set cells [get_cells -hierarchical -filter "REF_NAME == $type"]
     puts "$type: [llength $cells]"
 }
 
-set ffs   [llength [get_cells -filter {REF_NAME =~ FD*}]]
-set luts  [llength [get_cells -filter {REF_NAME =~ LUT*}]]
-set dsps  [llength [get_cells -filter {REF_NAME =~ DSP*}]]
-set brams [llength [get_cells -filter {REF_NAME =~ RAMB*}]]
+set ffs   [llength [get_cells -hierarchical -filter {REF_NAME =~ FD*}]]
+set luts  [llength [get_cells -hierarchical -filter {REF_NAME =~ LUT*}]]
+set dsps  [llength [get_cells -hierarchical -filter {REF_NAME =~ DSP*}]]
+set brams [llength [get_cells -hierarchical -filter {REF_NAME =~ RAMB*}]]
 
 set paths [get_timing_paths -setup -from [all_registers] -to [all_registers] -max_paths 50]
 if {[llength $paths] > 0} {
