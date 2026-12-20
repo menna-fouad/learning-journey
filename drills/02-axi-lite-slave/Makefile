@@ -16,7 +16,8 @@ synth:
 sim:
 	verilator --binary --sv --timing --assert \
 	--Wall --Wno-fatal -Wno-PROCASSINIT -Wno-UNUSEDSIGNAL -Wno-BLKSEQ \
-	$(BFM) $$(find rtl -name "*.sv" ! -name "axi_lite_pkg.sv") tb/$(TB).sv \
+	$(BFM) $$(find rtl -name "*.sv" ! -name "axi_lite_pkg.sv") \
+	../01-skid-buffer/rtl/skid_buffer.sv tb/$(TB).sv \
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
 
