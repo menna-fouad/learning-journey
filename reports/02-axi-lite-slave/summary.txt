@@ -1,12 +1,12 @@
 drill=02-axi-lite-slave
-top=axi_lite_slave
+top=axi_lite_slave_buffered
 period=2.0
 part = xc7a100tcsg324-1
 
-FF=174
-LUT=124
+FF=229
+LUT=144
 DSP=0
 BRAM=0
 
-slack=-1.907
-F_max=256.0
+slack=-1.795
+F_max=263.5

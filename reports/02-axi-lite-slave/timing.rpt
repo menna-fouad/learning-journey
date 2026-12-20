@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Thu Dec 17 15:02:21 2026
+| Date         : Sun Dec 20 13:19:37 2026
 | Host         : kids-playground running 64-bit Ubuntu 24.04.4 LTS
 | Command      : report_timing_summary -file /home/mohamed/Documents/learning-journey/reports/02-axi-lite-slave/timing.rpt
-| Design       : axi_lite_slave
+| Design       : axi_lite_slave_buffered
 | Device       : 7a100t-csg324
 | Speed File   : -1  PRODUCTION 1.23 2018-06-13
 | Design State : Synthesized
@@ -138,7 +138,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     -1.907     -222.612                    232                  333        0.256        0.000                      0                  333        0.500        0.000                       0                   174  
+     -1.795     -230.765                    287                  434        0.269        0.000                      0                  434        0.500        0.000                       0                   229  
 
 
 Timing constraints are not met.
@@ -161,7 +161,7 @@ clk    {0.000 1.000}        2.000           500.000
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                -1.907     -222.612                    232                  333        0.256        0.000                      0                  333        0.500        0.000                       0                   174  
+clk                -1.795     -230.765                    287                  434        0.269        0.000                      0                  434        0.500        0.000                       0                   229  
 
 
 ------------------------------------------------------------------------------------------------
@@ -192,24 +192,24 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  clk
   To Clock:  clk
 
-Setup :          232  Failing Endpoints,  Worst Slack       -1.907ns,  Total Violation     -222.612ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.256ns,  Total Violation        0.000ns
+Setup :          287  Failing Endpoints,  Worst Slack       -1.795ns,  Total Violation     -230.765ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.269ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        0.500ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -1.907ns  (required time - arrival time)
-  Source:                 aw_slot_reg[1]/C
+Slack (VIOLATED) :        -1.795ns  (required time - arrival time)
+  Source:                 wbuffer/valid_reg[0]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.000ns period=2.000ns})
   Destination:            count_reg_reg[0]/R
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.000ns period=2.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            2.000ns  (clk rise@2.000ns - clk rise@0.000ns)
-  Data Path Delay:        3.299ns  (logic 1.021ns (30.949%)  route 2.278ns (69.051%))
-  Logic Levels:           3  (LUT5=3)
+  Data Path Delay:        3.187ns  (logic 0.897ns (28.146%)  route 2.290ns (71.854%))
+  Logic Levels:           2  (LUT5=2)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 2.924 - 2.000 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -224,32 +224,30 @@ Slack (VIOLATED) :        -1.907ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=173, unset)          0.973     0.973    clk
-                         FDRE                                         r  aw_slot_reg[1]/C
+                         net (fo=228, unset)          0.973     0.973    wbuffer/clk
+                         FDRE                                         r  wbuffer/valid_reg[0]/C
   -------------------------------------------------------------------    -------------------
-                         FDRE (Prop_fdre_C_Q)         0.478     1.451 f  aw_slot_reg[1]/Q
-                         net (fo=1, unplaced)         0.666     2.117    aw_slot_reg_n_0_[1]
-                         LUT5 (Prop_lut5_I1_O)        0.295     2.412 r  control_reg[31]_i_4/O
-                         net (fo=4, unplaced)         0.473     2.885    control_reg[31]_i_4_n_0
-                         LUT5 (Prop_lut5_I4_O)        0.124     3.009 r  bresp[1]_i_5/O
-                         net (fo=2, unplaced)         0.460     3.469    bresp5
-                         LUT5 (Prop_lut5_I3_O)        0.124     3.593 r  count_reg[0]_i_1/O
-                         net (fo=32, unplaced)        0.679     4.272    count_reg0
+                         FDRE (Prop_fdre_C_Q)         0.478     1.451 r  wbuffer/valid_reg[0]/Q
+                         net (fo=8, unplaced)         0.844     2.295    wbuffer/wvalid_buffer
+                         LUT5 (Prop_lut5_I0_O)        0.295     2.590 r  wbuffer/bresp[1]_i_5/O
+                         net (fo=7, unplaced)         0.767     3.357    wbuffer/write_execute
+                         LUT5 (Prop_lut5_I0_O)        0.124     3.481 r  wbuffer/count_reg[0]_i_1/O
+                         net (fo=32, unplaced)        0.679     4.160    count_reg0
                          FDRE                                         r  count_reg_reg[0]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        2.000     2.000 r  
                                                       0.000     2.000 r  clk (IN)
-                         net (fo=173, unset)          0.924     2.924    clk
+                         net (fo=228, unset)          0.924     2.924    clk
                          FDRE                                         r  count_reg_reg[0]/C
                          clock pessimism              0.000     2.924    
                          clock uncertainty           -0.035     2.889    
                          FDRE (Setup_fdre_C_R)       -0.524     2.365    count_reg_reg[0]
   -------------------------------------------------------------------
                          required time                          2.365    
-                         arrival time                          -4.272    
+                         arrival time                          -4.160    
   -------------------------------------------------------------------
-                         slack                                 -1.907    
+                         slack                                 -1.795    
 
 
 
@@ -257,15 +255,15 @@ Slack (VIOLATED) :        -1.907ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.256ns  (arrival time - required time)
-  Source:                 scratch_reg_reg[1]/C
+Slack (MET) :             0.269ns  (arrival time - required time)
+  Source:                 arbuffer/valid_reg[0]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.000ns period=2.000ns})
-  Destination:            rdata_reg[1]/D
+  Destination:            arbuffer/valid_reg[1]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.000ns period=2.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.376ns  (logic 0.245ns (65.144%)  route 0.131ns (34.856%))
+  Data Path Delay:        0.390ns  (logic 0.245ns (62.888%)  route 0.145ns (37.112%))
   Logic Levels:           1  (LUT6=1)
   Clock Path Skew:        0.022ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.432ns
@@ -276,27 +274,27 @@ Slack (MET) :             0.256ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=173, unset)          0.410     0.410    clk
-                         FDRE                                         r  scratch_reg_reg[1]/C
+                         net (fo=228, unset)          0.410     0.410    arbuffer/clk
+                         FDRE                                         r  arbuffer/valid_reg[0]/C
   -------------------------------------------------------------------    -------------------
-                         FDRE (Prop_fdre_C_Q)         0.147     0.557 r  scratch_reg_reg[1]/Q
-                         net (fo=1, unplaced)         0.131     0.688    scratch_reg[1]
-                         LUT6 (Prop_lut6_I5_O)        0.098     0.786 r  rdata[1]_i_1/O
-                         net (fo=1, unplaced)         0.000     0.786    rdata[1]_i_1_n_0
-                         FDRE                                         r  rdata_reg[1]/D
+                         FDRE (Prop_fdre_C_Q)         0.147     0.557 r  arbuffer/valid_reg[0]/Q
+                         net (fo=6, unplaced)         0.145     0.702    arbuffer/arvalid_buffer
+                         LUT6 (Prop_lut6_I5_O)        0.098     0.800 r  arbuffer/valid[1]_i_1__1/O
+                         net (fo=1, unplaced)         0.000     0.800    arbuffer/valid[1]_i_1__1_n_0
+                         FDRE                                         r  arbuffer/valid_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=173, unset)          0.432     0.432    clk
-                         FDRE                                         r  rdata_reg[1]/C
+                         net (fo=228, unset)          0.432     0.432    arbuffer/clk
+                         FDRE                                         r  arbuffer/valid_reg[1]/C
                          clock pessimism              0.000     0.432    
-                         FDRE (Hold_fdre_C_D)         0.099     0.531    rdata_reg[1]
+                         FDRE (Hold_fdre_C_D)         0.099     0.531    arbuffer/valid_reg[1]
   -------------------------------------------------------------------
                          required time                         -0.531    
-                         arrival time                           0.786    
+                         arrival time                           0.800    
   -------------------------------------------------------------------
-                         slack                                  0.256    
+                         slack                                  0.269    
 
 
 
@@ -310,9 +308,9 @@ Period(ns):         2.000
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
-Min Period        n/a     FDRE/C   n/a            1.000         2.000       1.000                aw_occupied_reg/C
-Low Pulse Width   Slow    FDRE/C   n/a            0.500         1.000       0.500                aw_occupied_reg/C
-High Pulse Width  Slow    FDRE/C   n/a            0.500         1.000       0.500                aw_occupied_reg/C
+Min Period        n/a     FDRE/C   n/a            1.000         2.000       1.000                bresp_reg[1]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.500         1.000       0.500                bresp_reg[1]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.500         1.000       0.500                bresp_reg[1]/C
 
 
 
