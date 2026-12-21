@@ -21,12 +21,17 @@ sim:
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
 
-.PHONY: test
-test:
+.PHONY: test_version
+test_version:
 	$(MAKE) sim TB=$(TOP)_directed_tb SEED=1
 	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=1
 	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=2
 	$(MAKE) sim TB=$(TOP)_randomized_tb SEED=3
+
+.PHONY: test
+test:
+	$(MAKE) test_version TOP=axi_lite_slave
+	$(MAKE) test_version TOP=axi_lite_slave_buffered
 
 .PHONY: clean
 clean:
