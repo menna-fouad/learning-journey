@@ -24,7 +24,13 @@ set repo_root [file dirname [file dirname $root]]
 set name [file tail $root]
 
 set rtl_dir [file join $root rtl]
-set srcs [lsort [glob -nocomplain -directory $rtl_dir *.{sv,v}]]
+set rtl_dir [file join $root rtl]
+set common_rtl_dir [file join $repo_root common rtl]
+
+set local_srcs [lsort [glob -nocomplain -directory $rtl_dir *.{sv,v}]]
+set common_srcs [lsort [glob -nocomplain -directory $common_rtl_dir *.{sv,v}]]
+
+set srcs [concat $local_srcs $common_srcs]
 
 if {[llength $srcs] == 0} {
     puts "No RTL Found in $rtl_dir"

@@ -1,3 +1,4 @@
+COMMON_RTL := ../../common/rtl
 TOP ?= sync_fifo
 PERIOD ?= 10.0
 
@@ -14,9 +15,15 @@ synth:
 sim:
 	verilator --binary --sv --timing --assert \
 	--Wall --Wno-fatal \
-	$$(find rtl -name "*.sv") tb/$(TB).sv \
+	$(COMMON_RTL)/sync_fifo.sv tb/$(TB).sv \
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
+
+.PHONY:	 test
+test:
+	$(MAKE) sim SEED=1
+	$(MAKE) sim SEED=2
+	$(MAKE) sim SEED=3
 
 .PHONY: clean
 clean:

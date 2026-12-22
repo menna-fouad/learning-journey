@@ -1,3 +1,4 @@
+COMMON_RTL := ../../common/rtl
 TOP ?= axi_lite_slave
 PERIOD ?= 10.0
 
@@ -16,8 +17,9 @@ synth:
 sim:
 	verilator --binary --sv --timing --assert \
 	--Wall --Wno-fatal -Wno-PROCASSINIT -Wno-UNUSEDSIGNAL -Wno-BLKSEQ \
-	$(BFM) $$(find rtl -name "*.sv" ! -name "axi_lite_pkg.sv") \
-	../01-skid-buffer/rtl/skid_buffer.sv tb/$(TB).sv \
+	$(BFM) $(COMMON_RTL)/skid_buffer.sv \
+	$(COMMON_RTL)/axi_lite_slave_buffered.sv \
+	rtl/axi_lite_slave.sv tb/$(TB).sv \
 	-top-module $(TB)
 	./obj_dir/V$(TB) +verilator+seed+$(SEED)
 
