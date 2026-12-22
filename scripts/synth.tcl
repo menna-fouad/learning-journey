@@ -60,10 +60,32 @@ foreach type $types {
     puts "$type: [llength $cells]"
 }
 
-set ffs   [llength [get_cells -hierarchical -filter {REF_NAME =~ FD*}]]
-set luts  [llength [get_cells -hierarchical -filter {REF_NAME =~ LUT*}]]
-set dsps  [llength [get_cells -hierarchical -filter {REF_NAME =~ DSP*}]]
-set brams [llength [get_cells -hierarchical -filter {REF_NAME =~ RAMB*}]]
+set fh [open [file join $output_dir utilization.rpt] r]
+set util [read $fh]
+close $fh
+
+proc extract_util {report resource} {
+    foreach line [split $report "\n"] {
+        set cols [split $line "|"]
+        if {[llength $cols] >= 3} {
+            set label [string trim [lindex $cols 1] " *"]
+
+            if {$label eq $resource} {
+                return [string trim [lindex $cols 2] " *"]
+            }
+        }
+    }
+
+    error "Resource '$resource' not found in utilization report"
+}
+
+set ffs [extract_util $util "Register as Flip Flop"]
+set luts [extract_util $util "Slice LUTs"]
+set lut_logic [extract_util $util "LUT as Logic"]
+set lut_mem [extract_util $util "LUT as Memory"]
+set lut_ram [extract_util $util "LUT as Distributed RAM"]
+set dsps [extract_util $util "DSPs"]
+set brams [extract_util $util "Block RAM Tile"]
 
 set paths [get_timing_paths -setup -from [all_registers] -to [all_registers] -max_paths 50]
 if {[llength $paths] > 0} {
@@ -87,6 +109,9 @@ puts $summary "part = $part\n"
 
 puts $summary "FF=$ffs"
 puts $summary "LUT=$luts"
+puts $summary "LUT_LOGIC=$lut_logic"
+puts $summary "LUT_MEMORY=$lut_mem"
+puts $summary "LUT_RAM=$lut_ram"
 puts $summary "DSP=$dsps"
 puts $summary "BRAM=$brams\n"
 

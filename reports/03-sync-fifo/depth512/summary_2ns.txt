@@ -1,0 +1,12 @@
+drill=03-sync-fifo
+top=sync_fifo
+period=2.0
+part = xc7a100tcsg324-1
+
+FF=36
+LUT=166
+DSP=0
+BRAM=0
+
+slack=-2.980
+F_max=200.8
