@@ -26,4 +26,26 @@ package dma_pkg;
 
         return '{beats : beats, burst_bytes : burst_bytes};
     endfunction
+
+    function automatic logic [3:0] calc_wstrb(
+        input logic [31:0] start_addr,
+        input logic [10:0] burst_bytes,
+        input logic [7:0] beat_idx
+    );
+        logic [31:0] beat_addr;
+        logic [31:0] end_addr;
+        logic [3:0] wstrb;
+
+        beat_addr = (start_addr / 32'd4) * 32'd4 + 32'(beat_idx) * 32'd4;
+        end_addr = start_addr + 32'(burst_bytes) - 1;
+
+        for (int i = 0; i < 4; ++i) begin
+            logic [31:0] curr_addr;
+            curr_addr = beat_addr + 32'(i);
+
+            wstrb[i] = (curr_addr >= start_addr && curr_addr <= end_addr);
+        end
+
+        return wstrb;
+    endfunction
 endpackage

@@ -53,6 +53,30 @@ module dma_planner_tb;
         check_plan('h1003, 64, 1, 1, 1);
 
         $display("All burst planner tests passed");
+
+        assert (calc_wstrb(32'h1000, 11'd4, 8'd0) == 4'b1111)
+            else $fatal(1, "Aligned full beat failed");
+
+        assert (calc_wstrb(32'h1001, 11'd3, 8'd0) == 4'b1110)
+            else $fatal(1, "Unaligned first beat failed");
+
+        assert (calc_wstrb(32'h1002, 11'd1, 8'd0) == 4'b0100)
+            else $fatal(1, "Single byte transfer failed");
+
+        assert (calc_wstrb(32'h1001, 11'd8, 8'd0) == 4'b1110)
+            else $fatal(1, "Partial first beat failed");
+
+        assert (calc_wstrb(32'h1001, 11'd8, 8'd1) == 4'b1111)
+            else $fatal(1, "Intermediate full beat failed");
+
+        assert (calc_wstrb(32'h1001, 11'd8, 8'd2) == 4'b0001)
+            else $fatal(1, "Partial final beat failed");
+
+        assert (calc_wstrb(32'h1000, 11'd6, 8'd1) == 4'b0011)
+            else $fatal(1, "Aligned burst with partial final beat failed");
+
+        $display("All WSTRB tests passed");
+
         $finish;
     end
 endmodule

@@ -3,7 +3,7 @@ SEED ?= 1
 RANDOM_LATENCY ?= 0
 ERR_ENABLE ?= 0
 
-.PHONY: sim test clean
+.PHONY: sim test_engine test clean
 
 sim:
 	verilator --binary --sv --timing --assert \
@@ -17,11 +17,15 @@ sim:
 		-top-module $(TOP)_tb
 	./obj_dir/V$(TOP)_tb +verilator+seed+$(SEED)
 
+test_engine:
+	$(MAKE) sim TOP=$(TOP) RANDOM_LATENCY=0 ERR_ENABLE=0
+	$(MAKE) sim TOP=$(TOP) RANDOM_LATENCY=0 ERR_ENABLE=1
+	$(MAKE) sim TOP=$(TOP) RANDOM_LATENCY=1 ERR_ENABLE=0
+	$(MAKE) sim TOP=$(TOP) RANDOM_LATENCY=1 ERR_ENABLE=1
+
 test:
-	$(MAKE) sim RANDOM_LATENCY=0 ERR_ENABLE=0
-	$(MAKE) sim RANDOM_LATENCY=0 ERR_ENABLE=1
-	$(MAKE) sim RANDOM_LATENCY=1 ERR_ENABLE=0
-	$(MAKE) sim RANDOM_LATENCY=1 ERR_ENABLE=1
+	$(MAKE) test_engine TOP=dma_read_engine
+	$(MAKE) test_engine TOP=dma_write_engine
 
 clean:
 	rm -rf obj_dir

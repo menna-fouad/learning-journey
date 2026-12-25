@@ -93,7 +93,7 @@ module dma_read_engine_tb #(
             else $fatal(1, "Busy must be low on reset");
         
         assert (done === 1'b0)
-            else $fatal(1, "Busy must be low on reset");
+            else $fatal(1, "Done must be low on reset");
 
         assert (error === 1'b0)
             else $fatal(1, "Error must be low on reset");
