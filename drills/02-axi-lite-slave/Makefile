@@ -4,7 +4,7 @@ PERIOD ?= 10.0
 
 # directed or randomized
 TB ?= $(TOP)_randomized_tb
-BFM := rtl/axi_lite_pkg.sv tb/axi_lite_if.sv
+BFM := $(COMMON_RTL)/axi_lite_pkg.sv tb/axi_lite_if.sv
 SEED ?= 1
 
 .PHONY: synth
