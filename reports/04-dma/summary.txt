@@ -1,0 +1,15 @@
+drill=04-dma
+top=dma_top
+period=10
+part = xc7a100tcsg324-1
+
+FF=545
+LUT=967
+LUT_LOGIC=943
+LUT_MEMORY=24
+LUT_RAM=24
+DSP=0
+BRAM=0
+
+slack=1.078
+F_max=112.1
