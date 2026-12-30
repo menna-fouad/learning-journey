@@ -1,0 +1,15 @@
+drill=05-mac-pe
+top=mac_pe_a
+period=10.0
+part=xc7a100tcsg324-1
+
+FF=48
+LUT=34
+LUT_LOGIC=34
+LUT_MEMORY=0
+LUT_RAM=0
+DSP=2
+BRAM=0
+
+slack=4.112
+F_max=169.8
