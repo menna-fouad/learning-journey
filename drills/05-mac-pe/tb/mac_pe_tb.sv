@@ -4,7 +4,7 @@ module mac_pe_tb #(
     parameter ACC_W  = 32,
     parameter VARIANT = 3
 );
-    localparam LATENCY = VARIANT;
+    localparam LATENCY = (VARIANT <= 3) ? VARIANT : 3;
 
     logic clk;
     logic rstn;
@@ -30,6 +30,11 @@ module mac_pe_tb #(
             ) dut (.*);
         end else if (VARIANT == 3) begin : gen_c
             mac_pe_c #(
+                .DATA_W(DATA_W),
+                .ACC_W(ACC_W)
+            ) dut (.*);
+        end else if (VARIANT == 4) begin
+            mac_pe_d #(
                 .DATA_W(DATA_W),
                 .ACC_W(ACC_W)
             ) dut (.*);
@@ -60,7 +65,7 @@ module mac_pe_tb #(
         a = '0;
         b = '0;
 
-        repeat (3) @(negedge clk);
+        repeat (12) @(negedge clk);
         rstn = 1'b1;
 
         file = $fopen("vectors.txt", "r");

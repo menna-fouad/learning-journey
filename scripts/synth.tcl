@@ -37,7 +37,7 @@ if {[llength $srcs] == 0} {
     exit 1
 }
 
-set output_dir [file join $repo_root reports $name]
+set output_dir [file join $repo_root reports $name $top]
 file mkdir $output_dir
 
 puts "top=$top name=$name period=$period"
@@ -70,7 +70,7 @@ set fh [open [file join $output_dir utilization.rpt] r]
 set util [read $fh]
 close $fh
 
-proc extract_util {report resource} {
+proc extract_util {report resource {optional 0}} {
     foreach line [split $report "\n"] {
         set cols [split $line "|"]
         if {[llength $cols] >= 3} {
@@ -82,6 +82,10 @@ proc extract_util {report resource} {
         }
     }
 
+    if {$optional} {
+        return 0
+    }
+
     error "Resource '$resource' not found in utilization report"
 }
 
@@ -89,7 +93,7 @@ set ffs [extract_util $util "Register as Flip Flop"]
 set luts [extract_util $util "Slice LUTs"]
 set lut_logic [extract_util $util "LUT as Logic"]
 set lut_mem [extract_util $util "LUT as Memory"]
-set lut_ram [extract_util $util "LUT as Distributed RAM"]
+set lut_ram [extract_util $util "LUT as Distributed RAM" 1]
 set dsps [extract_util $util "DSPs"]
 set brams [extract_util $util "Block RAM Tile"]
 
