@@ -37,6 +37,10 @@ if {[llength $srcs] == 0} {
     exit 1
 }
 
+if {$name eq "06-systolic-os"} {
+    lappend srcs [file join $repo_root drills 05-mac-pe rtl mac_pe_d.sv]
+}
+
 set output_dir [file join $repo_root reports $name $top]
 file mkdir $output_dir
 
@@ -50,7 +54,16 @@ foreach src $srcs {
 # Saving source files to memory in Vivado, synthesizing design, and obtaining reports
 
 read_verilog -sv $srcs
-synth_design -top $top -part $part -mode out_of_context
+
+set generic_params [lrange $argv 3 end]
+set synth_args [list -top $top -part $part -mode out_of_context]
+
+foreach param $generic_params {
+    lappend synth_args -generic $param
+}
+
+synth_design {*}$synth_args
+
 create_clock -period $period -name clk [get_ports clk]
 report_utilization -file [file join $output_dir utilization.rpt]
 report_timing_summary -file [file join $output_dir timing.rpt]

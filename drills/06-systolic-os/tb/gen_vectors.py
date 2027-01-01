@@ -40,7 +40,7 @@ def write_case(f, a, b, p, acc_w=32):
             for row in c_sub:
                 f.write(" ".join(map(str, row)) + "\n")
 
-def gen_vectors(p=2, acc_w=32, num_random=100, seed=42, single_tile=True):
+def gen_vectors(p=2, acc_w=32, num_random=100, seed=42):
     rng = np.random.default_rng(seed)
     cases = []
 
@@ -80,19 +80,18 @@ def gen_vectors(p=2, acc_w=32, num_random=100, seed=42, single_tile=True):
         b = rng.integers(-128, 128, size=(5, p), dtype=np.int8)
         cases.append((a, b))
 
-    if not single_tile:
-        # Partial multi-tile
-        a = rng.integers(-128, 128, size=(p + 1, 5), dtype=np.int8)
-        b = rng.integers(-128, 128, size=(5, p + 1), dtype=np.int8)
-        cases.append((a, b))
+    # Partial multi-tile
+    a = rng.integers(-128, 128, size=(p + 1, 5), dtype=np.int8)
+    b = rng.integers(-128, 128, size=(5, p + 1), dtype=np.int8)
+    cases.append((a, b))
 
-        # Multiple full tiles
-        a = rng.integers(-128, 128, size=(2*p, 5), dtype=np.int8)
-        b = rng.integers(-128, 128, size=(5, 2*p), dtype=np.int8)
-        cases.append((a, b))
+    # Multiple full tiles
+    a = rng.integers(-128, 128, size=(2*p, 5), dtype=np.int8)
+    b = rng.integers(-128, 128, size=(5, 2*p), dtype=np.int8)
+    cases.append((a, b))
 
     # Randomized test cases
-    max_dim = p if single_tile else 3*p
+    max_dim = 3*p
 
     for _ in range(num_random):
         M = rng.integers(1, max_dim + 1)

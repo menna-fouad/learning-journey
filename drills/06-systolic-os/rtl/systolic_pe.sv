@@ -39,7 +39,7 @@ module systolic_pe # (
     assign clear = en && a_first_in;
     assign last = en && a_last_in;
 
-    mac_pe_c # (
+    mac_pe_d # (
         .DATA_W(DATA_W),
         .ACC_W(ACC_W)
     ) mac (

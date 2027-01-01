@@ -64,9 +64,5 @@ synth:
 		-tclargs $(TOP) $(CURDIR) $(PERIOD)
 
 clean:
-	rm -rf obj_dir tb/__pycache__ xsim.dir .Xil
-	rm -f vectors.txt
-	rm -f xvlog.log xvlog.pb
-	rm -f xelab.log xelab.pb
-	rm -f xsim.log xsim.jou
-	rm -f *.wdb
+	rm -rf obj_dir tb/__pycache__ .Xil xsim.dir
+	rm -f vectors.txt *.jou *.log *.pb

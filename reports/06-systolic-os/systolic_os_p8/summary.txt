@@ -1,0 +1,15 @@
+drill=06-systolic-os
+top=systolic_os
+period=10
+part = xc7a100tcsg324-1
+
+FF=1809
+LUT=490
+LUT_LOGIC=418
+LUT_MEMORY=72
+LUT_RAM=0
+DSP=64
+BRAM=0
+
+slack=2.589
+F_max=134.9
