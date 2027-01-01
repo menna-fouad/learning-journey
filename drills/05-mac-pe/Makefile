@@ -56,7 +56,11 @@ test:
 	$(MAKE) sim VARIANT=1
 	$(MAKE) sim VARIANT=2
 	$(MAKE) sim VARIANT=3
-	$(MAKE) sim VARIANT=4
+	@if command -v xvlog >/dev/null 2>&1; then \
+		$(MAKE) sim VARIANT=4; \
+	else \
+		echo "SKIP: Variant 4 requires Vivado XSIM"; \
+	fi
 
 synth:
 	vivado -mode batch -nojournal -nolog \

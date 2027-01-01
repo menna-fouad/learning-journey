@@ -28,9 +28,13 @@ sim: vectors
 	rm -f vectors.txt
 
 test:
-	$(MAKE) sim P=2
-	$(MAKE) sim P=4
-	$(MAKE) sim P=8
+	@if command -v xvlog >/dev/null 2>&1; then \
+		$(MAKE) sim P=2 && \
+		$(MAKE) sim P=4 && \
+		$(MAKE) sim P=8; \
+	else \
+		echo "SKIP: Drill 06 requires Vivado XSIM"; \
+	fi
 
 synth:
 	vivado -mode batch -nojournal -nolog \
