@@ -24,7 +24,6 @@ set repo_root [file dirname [file dirname $root]]
 set name [file tail $root]
 
 set rtl_dir [file join $root rtl]
-set rtl_dir [file join $root rtl]
 set common_rtl_dir [file join $repo_root common rtl]
 
 set local_srcs [lsort [glob -nocomplain -directory $rtl_dir *.{sv,v}]]

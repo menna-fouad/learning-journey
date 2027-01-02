@@ -1,0 +1,15 @@
+drill=07-systolic-ws
+top=systolic_ws
+period=10.0
+part = xc7a100tcsg324-1
+
+FF=3246
+LUT=1318
+LUT_LOGIC=1157
+LUT_MEMORY=161
+LUT_RAM=0
+DSP=64
+BRAM=0
+
+slack=0.190
+F_max=101.9
